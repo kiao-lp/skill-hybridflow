@@ -146,12 +146,12 @@ JSON keeps its JSON type. The runner commits fields with successful task complet
 values override assignments to the same fields in the description. Reserve `name` and `id` for
 the built-in read-only metadata.
 
-Use `{{currentWorkflow.message}}`, `{{currentWorkflow.name}}` or `{{currentWorkflow.id}}` in fields
-that accept references. Use a dotted path for nested JSON or `{{currentWorkflow}}` for the whole
-object. The runner also supplies the object to the AI agent. Missing values stop execution
-and remain visible as references in Notes and in the Human Work panel. Exclusive gateways can read the
-same fields in CEL, for example `currentWokflow.approved == true`. Both `currentWokflow` and
-`currentWorkflow` work in fences, placeholders and conditions.
+Use `{{workflow.message}}`, `{{workflow.name}}` or `{{workflow.id}}` in fields that accept references.
+Use a dotted path for nested JSON or `{{workflow}}` for the whole object. The runner inserts
+referenced values into the AI prompt. Missing values stop execution and remain visible as
+references in Notes and in the Human Work panel. Exclusive gateways can read the same fields in
+CEL, for example `currentWokflow.approved == true`. Fences and CEL conditions accept both
+`currentWokflow` and `currentWorkflow`.
 
 ## Role references
 
@@ -186,8 +186,8 @@ an automatic copy of its predecessor's result.
 Submit saves `output` and `done` and offers a Human successor as `todo`. Dashboard can start a
 ready automatic successor when chat execution is available; see [Human steps](chains.md#human-steps).
 The successor reads this Human output using the same input rules. A later task can combine the
-approval in `input` with an earlier AI task's saved revision in `currentWokflow`. To consume a
-specific producer's output directly, name that producer in the instructions.
+approval in `{{input.approved}}` with an earlier AI task's saved revision in `{{workflow.revision}}`.
+To consume a specific producer's output directly, name that producer in the instructions.
 
 ## Output lifetime
 

@@ -130,7 +130,7 @@ all reported builds to succeed, and an empty list keeps the event waiting. Link 
 `onSuccess.flowNode`. The event forwards incoming JSON on completion. Stop interrupts the wait.
 
 Both Bitbucket events accept value references in their identifier and target status fields.
-For example, use `{{currentWorkflow.commitId}}` for a shared commit or
+For example, use `{{workflow.commitId}}` for a shared commit or
 `{{input.pullRequestId}}` for the preceding card's pull request.
 [Value references](structured-data.md)
 
