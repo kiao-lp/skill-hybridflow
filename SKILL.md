@@ -1,6 +1,6 @@
 ---
 name: hybridflow
-description: Design and edit hybridflow boards and workflows, including tasks, workflow groups, agents and runners. Use for human steps, CEL routing, parallel branches, waits, JSON Schema, task handoffs, nested board and workflow contexts, shared values, or retired .workflow.json boards.
+description: Design and edit hybridflow boards and workflows, including tasks, workflow groups, agents and runners. Use for AI task completion, human steps, CEL routing, parallel branches, waits, JSON Schema, task handoffs, nested board and workflow contexts, shared values, or retired .workflow.json boards.
 ---
 
 # Hybridflow
@@ -13,6 +13,19 @@ AI and Human flow nodes carry **tasks**. Successor links determine execution ord
 A board and each **workflow** it contains are nested context groups. Each can supply values, a folder and seed files. A workflow groups flow nodes.
 Boards are persisted by hybridflow-store and edited through its API; `.workflow.json` files
 are retired.
+
+## Finish the AI task you are executing
+
+Include one fenced `task-status` block in your final reply to choose the task's status. Use
+`done` when the work succeeds, `blocked` when a dependency prevents completion, or `error`
+when the work fails. Explain the dependency or failure in your prose.
+
+```task-status
+blocked
+```
+
+The runner records the status directly. An omitted block means `done`. Only `done` validates
+the configured output, exports workflow values and allows the chain to advance.
 
 ## Design the skeleton
 

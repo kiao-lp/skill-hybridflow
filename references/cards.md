@@ -113,7 +113,7 @@ and keep its model on the agent, not the card.
 | `draft` | Being authored, unavailable for Play. |
 | `ready` | Offered for Play when configuration is complete. |
 | `todo` | Human work awaiting attention; Dashboard labels it To do. |
-| `blocked` | Explicit external dependency; only an intentional status edit clears it. |
+| `blocked` | External dependency reported by the task's agent or set by the user. The user can return it to `ready`. |
 | `running` | Execution in progress: held by a run, or Human work opened in WorkOnTask. |
 | `waiting-refresh` | A run retains the card while an agent usage limit prevents progress. |
 | `interrupted` | Execution was stopped before completion. |
