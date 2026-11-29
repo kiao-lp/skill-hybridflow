@@ -176,8 +176,8 @@ the ordered `routes` array on the gateway.
 }
 ```
 
-CEL reads the triggering predecessor's JSON as `input`, shared workflow values as `currentWorkflow` or
-`currentWokflow`, and board roles as `role.ID`. The gateway needs at least one of those sources.
+CEL reads the triggering predecessor's JSON as `input`, group values as `board`, `workflow` or
+`context`, and board roles as `role.ID`.
 Each evaluated condition
 returns a boolean. The first `true` condition selects one successor and forwards any predecessor
 output. Missing data, an evaluation error

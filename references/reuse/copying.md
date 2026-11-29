@@ -15,7 +15,7 @@ the existing cards by omitting it. The same JSON works with Dashboard's **Copy w
 JSON** and **Paste here**.
 
 Paste returns the new workflow and its cards in one write. It preserves the name, saved
-workflow values, all members including archived cards, and relative layout.
+workflow values, folder, file references, all members including archived cards, and relative layout.
 The shared values travel under `workflow.values` and the copy gets a new workflow ID.
 Internal successor links, ordered routes and schema references follow the new card IDs.
 Keep schemas and both limiter branches

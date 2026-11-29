@@ -1,6 +1,6 @@
 ---
 name: hybridflow
-description: Design and edit hybridflow boards and workflows, including tasks, workflow groups, agents and runners. Use for human steps, CEL routing, parallel branches, waits, JSON Schema, task handoffs, shared workflow values, or retired .workflow.json boards.
+description: Design and edit hybridflow boards and workflows, including tasks, workflow groups, agents and runners. Use for human steps, CEL routing, parallel branches, waits, JSON Schema, task handoffs, nested board and workflow contexts, shared values, or retired .workflow.json boards.
 ---
 
 # Hybridflow
@@ -10,7 +10,7 @@ The references define the same behavior for MCP and HTTP.
 
 A **board** holds **flow nodes**. A **card** is a flow node's representation on the canvas.
 AI and Human flow nodes carry **tasks**. Successor links determine execution order.
-A **workflow** groups flow nodes and holds values its members can share.
+A board and each **workflow** it contains are nested context groups. Each can supply values, a folder and seed files. A workflow groups flow nodes.
 Boards are persisted by hybridflow-store and edited through its API; `.workflow.json` files
 are retired.
 
@@ -104,7 +104,7 @@ replacement fields and verification. For other needs, follow the relevant row on
 | Transfer results, define schemas, consume inputs or share values within a workflow | [Structured data](references/structured-data.md) | `board_schema_values`, `board_add_cards`, `board_patch_card`, `workflow_get` |
 | Select or configure an agent; install, publish, delete or inspect its history | [Agents](references/execution/agents.md) | `agent_list`, `agent_get`, `agent_create`, `agent_patch`, `agent_publish`, `agent_versions`, `agent_delete` |
 | Choose the machine that executes an AI task | [Runners](references/execution/runners.md) | `runner_list`, `runner_get`, `board_patch_card` |
-| Group cards or inspect shared workflow values | [Workflow groups](references/reuse/workflows.md) | `workflow_*` |
+| Group cards or configure board and workflow values, folders and seed files | [Workflow groups](references/reuse/workflows.md) | `workflow_*` |
 | Author or instantiate description templates | [Templates](references/reuse/templates.md) | `board_add_cards`, `board_patch_card` |
 | Copy or instantiate a workflow or cards from the clipboard | [Copying](references/reuse/copying.md) | `workflow_copy`, `workflow_paste`, `board_add_cards` |
 | Archive or remove objects | [Lifecycle operations](references/operations/lifecycle.md) | `board_patch`, `board_patch_card`, the relevant `*_delete` tool |

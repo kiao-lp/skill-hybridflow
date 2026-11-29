@@ -125,7 +125,9 @@ datetimes and Bitbucket identifiers and target statuses also accept references. 
 combine literal text with references, for example `workspace/repo#{{input.pullRequestId}}`.
 The runner checks the resulting value before using it. Notes can show shared workflow values.
 
-## Shared workflow values
+## Shared group values
+
+Use `{{board.field}}` for a board value and `{{context.field}}` to look up the field in the workflow, then the board. [Group configuration and folder references](reuse/workflows.md)
 
 Group producers and consumers with `workflow_create` or set their `workflow` field with
 `board_patch_card`. A workflow keeps its shared values across plays. `workflow_get` returns the
@@ -150,7 +152,7 @@ Use `{{workflow.message}}`, `{{workflow.name}}` or `{{workflow.id}}` in fields t
 Use a dotted path for nested JSON or `{{workflow}}` for the whole object. The runner inserts
 referenced values into the AI prompt. Missing values stop execution and remain visible as
 references in Notes and in the Human Work panel. Exclusive gateways can read the same fields in
-CEL, for example `currentWokflow.approved == true`. Fences and CEL conditions accept both
+CEL, for example `context.approved == true`. Fences and CEL conditions accept both
 `currentWokflow` and `currentWorkflow`.
 
 ## Role references
