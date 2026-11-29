@@ -61,7 +61,6 @@ or workflow. See [templates](templates.md).
 - Unknown managed agent ids and runner pins are cleared. Choose valid destination settings
   and check completeness before Play. Review placement against existing destination cards.
 
-For an API-based copy, mint collision-free ids for the new set, remap its internal links,
-route targets and schema references, and omit runtime fields. Use one creation batch for internal references,
-then read the board back. [Cards](../cards.md) defines writable fields and
-[operations](../operations.md) covers identities and verification.
+Within one installation, `board_instantiate` reads the source directly. `cards` selects exact IDs. `chain` includes the root and all reachable successors, once per card. `workflow` includes all members. Omit the selector and supply a new `name` to create a whole board with its contexts, empty groups, members, relative geometry and links across workflows. Choose `destination` for a workflow or card selection, and optionally `destinationWorkflow` for a selection of cards. Card selections start AI and Human copies in draft. Whole boards and workflow instances preserve draft and blocked states and reset other work states to ready.
+
+Board and card instances, like workflow paste, write their graph atomically. A duplicate active role ID on the destination can prevent a copy. After an uncertain response, search the destination before retrying. [Template inputs](templates.md)

@@ -19,7 +19,7 @@ For editing rules, read [operations](operations.md); for control flow, read [cha
 | `type` | Flow node type from the table below. Write it explicitly. |
 | `note` | Markdown displayed by a Note, including links. |
 | `value`, `valueType` | Value payload and optional type; see [structured data](structured-data.md). |
-| `roleId`, `people` | Role reference ID and ordered array of person lines. An empty ID clears the key, and `[]` clears the people. |
+| `roleId`, `roleKind`, `people` | `roleKind` is `human` (default) or `agent`. Role reference ID and ordered array of person lines. An empty ID clears the key, and `[]` clears the people. |
 | `description` | Optional short plain-text summary of a Role card. An empty string clears it. |
 | `body` | Task description in Markdown. |
 | `multiPartTemplate` | Treat an AI or Human description as a TemplateLang collection when instantiating a copy. See [templates](reuse/templates.md). |
@@ -58,6 +58,7 @@ AI and Human flow nodes carry tasks. Each type is displayed as a card on the can
 | `limiter` | `maxPasses`, current `remainingPasses` and two successors in `onSuccess.flowNodes` order. Patch `resetPasses: true` to refill it. |
 | `note` | `note` and position. The editor has no title, tags or status controls. |
 | `value` | `title`, `value`, optional `valueType` and position. |
+| `role` | `title`, `roleId`, `roleKind`, `description`, `people` and position. The role ID is unique among live roles on the board. |
 
 Fields unsupported by a type are normalized away or refused. In particular, control cards
 have no task description, criteria, complexity, settings or conversation. Only AI cards use
@@ -71,9 +72,7 @@ title is never added beside a body. A task needs at least one of a title, body o
 to be playable. Prefer a title naming the work and a body describing the request. Input
 interpolation and export instructions are described in [structured data](structured-data.md).
 
-Descriptions and criteria stay on the card after success, error or interruption. Replaying
-an AI card reuses its conversation unless execution creates or assigns another one. To ask a
-follow-up, update its body if needed and return it to `ready`.
+A completed AI task starts a fresh conversation when replayed. An interrupted task can resume its existing chat. [Run controls](execution/runs.md)
 
 Write image and document destinations as DCMS links such as `/docs/guide.md`, resolved from
 the DCMS root. Pasted screenshots default to the board's folder. The runner supplies the
@@ -99,10 +98,7 @@ All four AI settings are explicit; deployment defaults do not supply missing val
 is replaced whole, including `runner` and `extra`. A conversation retains its original folder.
 Conversation continuation requires matching folders; see [chains](chains.md).
 
-Harness choices determine effort and permissions. Typical efforts include `low`, `medium`,
-`high`, `xhigh` and `max`; typical permission modes include `manual`, `manualLive` and
-`bypassPermissions`. Codex offers `bypassPermissions` only. The current harness
-lists are authoritative; incompatible or unavailable settings fail at execution validation.
+Use `runner_options` on the target worker for its offered effort and permission values.
 Legacy cards may read a harness name and `model` in settings. New writes select a managed agent
 and keep its model on the agent, not the card.
 
@@ -120,21 +116,13 @@ and keep its model on the agent, not the card.
 | `done` | Successful completion, including any required output validation. |
 | `error` | Execution or validation failed. Instructions remain available for retry. |
 
-Play is offered on a configured `ready` execution card. To replay it, return it to `ready`.
-Human work uses the Work button in `todo` or `running` and completes by submission. Do not
-manufacture held states or completion: let the runner and Dashboard manage them.
-
-`chat` is the AI conversation id assigned by execution. It persists across replays. Do not
-patch a chat id: a missing conversation fails, and copying an id between cards can give them
-the same transcript. [Chains](chains.md) describes deliberate conversation forking.
+Ready and done execution cards can play when configured. An interrupted AI task can resume. Human work uses Dashboard's Work button and completes by submission. A successful AI replay opens a fresh chat. [Execution](execution/runs.md)
 
 ## Placement
 
-`spot` is `{ "x": 320, "y": 160 }`, nonnegative integer pixels from the canvas's top left.
-Omit it to let Dashboard place an unplaced card on its first render. If positioning manually,
-allow approximately 260 pixels across and 160 down between cards to avoid overlap. Do not copy
-coordinates to another board without considering its existing cards. Patch `spot` to move;
-`clearSpot: true` clears it. Placement changes no execution order.
+`spot:{"x":320,"y":160}` locates a card in nonnegative canvas pixels. `size:{"w":300,"h":160}` sets its dimensions. Omit height or use zero for natural height. Use `clearSpot:true` in an individual card patch to release the position.
+
+Inspect `board_get` with `view:"outline"`. Call `board_layout` with `action:"plan"` to get revisioned moves. It places successive steps left to right and separates workflows into horizontal lanes. A workflow-scoped plan places that group's cards below the other positioned cards. Review the branches, labels and room for long notes. Apply the plan or adjust its coordinates and sizes with `action:"apply", moves:[...]`. A conflict rejects every move in the batch. Read the outline and replan from current positions.
 
 ## Tags
 

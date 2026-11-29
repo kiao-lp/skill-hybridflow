@@ -53,8 +53,8 @@ Keep the returned id. The schema and task use different type fields:
 | AI or Human task `outputType: "<schema-id>"` | Export typed by a schema value from **any board**. Use the id, never an inline schema or literal `"json-schema"`. |
 
 `board_schema_values` discovers schemas across non-archived boards and cards, with `id`, `title`,
-`value`, `boardSlug` and `boardName`. Over HTTP, use `GET /schema-values`; direct store HTTP
-also supports `GET /schema-values/{id}`.
+`value`, `boardSlug` and `boardName`. Over HTTP, use `GET /schema-values`; worker and store HTTP
+also support `GET /schema-values/{id}`.
 
 The value editor diagnoses schemas against the meta-schema and ordinary values against their
 selected schema. Storage checks JSON syntax and type references; successful storage alone does
@@ -138,7 +138,7 @@ Put a complete fenced block in an AI task's `body` to stage one field before ren
 prompt. Ask an AI task to return a block in its final reply when it computes the field.
 
 ````markdown
-```currentWokflow.message
+```currentWorkflow.message
 Ready for review
 ```
 ````

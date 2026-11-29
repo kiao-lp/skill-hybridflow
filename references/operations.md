@@ -11,15 +11,14 @@ HTTP connection setup and request envelopes are in [api-curl](api-curl.md).
 
 ## Identity and discovery
 
-List boards and match the requested name. Use the returned `slug` or board `id` as the handle;
+Use `hybridflow_search` to match a board, workflow or card. For a list of board names use `board_list`. Search hits carry the board slug in `board`. Board listings return `slug` and `id`;
 both are accepted. A rename changes the name and leaves the slug stable. If the requested board
 is missing, report the available boards rather than silently choosing or creating a similar one.
 Board names must be free when creating or renaming.
 
-Read the board before editing. It returns `board`, `flowNodes`, `workflows` and a change `cursor`. Use these actual ids, revisions and positions.
+Use `board_get(view="outline")` for topology and revision checks. A full snapshot returns `board`, `flowNodes`, `workflows` and a change `cursor`. Use these actual ids, revisions and positions.
 `board_get_card` is a smaller refresh when the card id is already known. Card ids are
-stable UUIDs; moving an object changes its position, not its identity. Let creation mint ids unless
-creating a batch whose internal references require ids chosen in advance. Avoid collisions.
+stable UUIDs. Use local batch keys for internal links. Supply UUIDs directly when an integration already holds them.
 
 The Dashboard route `/boards/<slug>` identifies the board. Its attachments live under the store
 link `/boards/<slug>/`; this folder contains assets, not the board definition. A rename leaves
@@ -57,8 +56,7 @@ MCP and HTTP reach the same state; switching transport does not resolve a domain
   as `ready`. `todo` identifies a Human task awaiting work. See [card states](cards.md#status-and-chat).
 - Leave `run`, `chat`, successful `output` and the held states `running` and `waiting-refresh`
   to execution. Human work can also enter `running` through Dashboard's WorkOnTask panel.
-- Start execution with Dashboard Play. Do not call `/play`, `/played` or `/settle` manually;
-  those routes manage run claims and completion. MCP deliberately exposes none of them.
+- Start execution with `run_start`. Control and inspect the resulting run through the worker. [Run lifecycle](execution/runs.md)
 - A type change can discard fields the new type does not support. In particular, converting a
   task to a control card loses its description and criteria. Establish that this loss is intended
   before replacing authored work; use a separate card when both meanings are needed.
@@ -69,7 +67,23 @@ Read the changed board or objects back. Check task settings, success criteria, l
 and intended grouping. Before declaring a chain ready, trace each required result from its
 producer to its consumer: schema ids resolve, consumer fields exist, and Human steps, waits and
 joins preserve the required information. State the important handoffs in the completion report,
-or briefly explain why the tasks have no result dependencies. Leave starting Play to the user.
+or briefly explain why the tasks have no result dependencies.
 
 For archiving or permanent removal, read [lifecycle operations](operations/lifecycle.md).
 For change feeds, usage and the migration ledger, read [observation](operations/observation.md).
+
+## Author a connected graph in one call
+
+Use a unique local `key` for each new node referenced in the batch. Write `@key` in a successor, route target, `valueType` or `outputType`. Use real UUIDs for existing objects. The MCP maps local names to UUIDs before calling the store. Over HTTP, use explicit UUIDs directly.
+
+```json
+{"handle":"reviews","compact":true,"flowNodes":[
+  {"key":"start","type":"start","title":"Begin","onSuccess":{"flowNode":"@wait"}},
+  {"key":"wait","type":"scheduler","title":"Wait for indexing","duration":"30s","onSuccess":{"flowNode":"@review"}},
+  {"key":"review","type":"human","title":"Review index","body":"Check the indexed documents and record your decision."}
+]}
+```
+
+`validateOnly:true` checks configuration, references and connection limits without inserting cards. The write rechecks the current board. A successful write with `compact:true` returns the card IDs, revisions and the key mapping.
+
+Classification folders organize the board list. `board_folders` lists, creates, renames and deletes them. Supply `folderId` on board creation or patch to move a board. The separate `boardFolder` is a DCMS working folder prepared by Start.

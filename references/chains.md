@@ -10,6 +10,8 @@ Read to connect cards, choose conversation behavior, configure control cards or 
 execution stops. For data passed across these links, read [structured data](structured-data.md).
 For revisions and safe editing, read [operations](operations.md).
 
+Start and inspect work with the runner tools. [Run lifecycle](execution/runs.md)
+
 ## Connections
 
 Only explicit successor links define execution order. Dragging, grouping and tagging do not.
@@ -103,8 +105,7 @@ A Scheduler waits once, then follows its successor. Choose exactly one mode:
   A past datetime continues immediately.
 - Setting one field nonempty clears the other. Sending both nonempty is refused; clearing both
   leaves the card incomplete.
-- Play starts the wait, from the small button beside the clock or through a predecessor. Only a
-  configured, `ready` Scheduler offers Play. Its title is edited in the panel and hidden on the canvas.
+- Play starts the wait, from the small button beside the clock or through a predecessor. A configured Scheduler offers Play in `ready` and can be replayed from `done`. Its title is edited in the panel and hidden on the canvas.
 - The Scheduler is `running` while waiting and `done` when the wait finishes. Stop cancels the
   wait and leaves its successor unplayed. It has no task settings or conversation.
 

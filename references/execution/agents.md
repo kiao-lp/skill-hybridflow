@@ -17,7 +17,7 @@ agentic-resource-manager discovers its Git working tree, including manual clones
 
 ## Select an agent
 
-Read `agent_list` before choosing an id. Match the task to the **published description** when
+Read `agent_list(compact=true)` before choosing an id. Match the task to the **published description** when
 present. Descriptions guide selection; `instructions` are standing orders sent beside task prompts.
 Published agents can start task conversations. The runner checks harness, model and profile
 availability. Choose the agent while defining the task.
@@ -43,11 +43,11 @@ to restore the same identity. Other settings of an existing task remain editable
 
 ## Source and publication
 
-`agent_create` with a Git `repository` URL clones the project and resolves dependencies with APM.
+`agent_create` with a Git `repository` URL clones the project and resolves dependencies with APM. Set `importOnly:true` to require an existing agent in that repository. With initialization enabled, a new remote draft can use the supplied name, harness and model.
 With no repository URL, supply a name and harness to initialize a local Git repository.
 Native `.apm/agents/*.agent.md` definitions contain model, effort, description and instructions;
 `agent.json` contains identity, display name, harness and profile. `apm.yml` declares dependencies.
-Dashboard's agent editor and Agentic resources panel edit these working-tree files.
+Dashboard's Agentic resources editor edits these working-tree files.
 
 Skills and MCP modules with a Git remote use Git references in `apm.yml`. **Local** in the agent
 editor temporarily uses the working tree. Clear those checkboxes before publishing. **Use local
@@ -55,7 +55,7 @@ draft** in **New conversation** captures the draft and its current resources for
 
 Set model and default effort, then call `agent_publish`. Publication installs dependencies,
 compiles, commits, tags and pushes the release when a remote exists. If the tool returns
-`pushConfirmation`, explain that the listed local dependencies require Kiao. After the owner
+`pushConfirmation`, explain which local dependency sources would be included in the remote Git publication. After the owner
 confirms, repeat the call with the returned token as `confirmation`. `agent_versions` reads the
 history, oldest first. Existing conversations retain their selected publication; changing a task's
 agent forks its conversation onto that agent.
