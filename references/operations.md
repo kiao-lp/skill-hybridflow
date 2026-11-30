@@ -11,7 +11,7 @@ HTTP connection setup and request envelopes are in [api-curl](api-curl.md).
 
 ## Identity and discovery
 
-Use `hybridflow_search` to match a board, workflow or card. For a list of board names use `board_list`. Search hits carry the board slug in `board`. Board listings return `slug` and `id`;
+Use `hybridflow_search` to match a board, workflow or card. For a list of board names use `board_list`. Search matches board and workflow descriptions and returns them with the board slug in `board`. Write a short description of the purpose using `description` on create or patch. Board listings return `slug` and `id`;
 both are accepted. A rename changes the name and leaves the slug stable. If the requested board
 is missing, report the available boards rather than silently choosing or creating a similar one.
 Board names must be free when creating or renaming.

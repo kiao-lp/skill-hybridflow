@@ -4,7 +4,17 @@ document:
   role: PRIMARY_SOURCE
 ---
 
-# Copying workflows and cards
+# Copying boards, workflows and cards
+
+## Copy a board
+
+Find the source with `hybridflow_search(query="words from the request", kind="board")`. Inspect its description in the hit. Use the returned `board` handle in `board_paste(source="handle")` for a same-store copy. This keeps the graph out of the conversation. The result contains the new board and its slug.
+
+For transfer between installations, call `board_copy(handle="handle")` and pass the returned JSON text or object as `clipboard` to `board_paste`. Dashboard’s **Copy board as JSON** and **Paste board** use the same `kiao-board` version 2 object. Supply a free `name` to choose the destination name. Otherwise paste keeps the original name when available and adds a copy suffix on collision. Optional `folderId` chooses a destination classification folder. An unavailable source folder defaults to the top level.
+
+The copy includes board and workflow descriptions, JSON values, working folders and file links, empty workflows, archived cards, Value and Role cards, saved outputs, limiter counts, and canvas positions. Paste remaps workflow membership, internal links, routes and schema references together. File links refer to files already in the destination. Active tasks become interrupted. Run history and conversations belong to the source.
+
+Use `description` on `board_create`, `board_patch`, `workflow_create` or `workflow_patch` to describe when to use an item. Search by a distinctive word from the description to check discovery.
 
 ## Copy a workflow
 
@@ -14,7 +24,7 @@ Pass the returned object as `clipboard` to `workflow_paste` with the destination
 the existing cards by omitting it. The same JSON works with Dashboard's **Copy workflow as
 JSON** and **Paste here**.
 
-Paste returns the new workflow and its cards in one write. It preserves the name, saved
+Paste returns the new workflow and its cards in one write. It preserves the name, description, saved
 workflow values, folder, file references, all members including archived cards, and relative layout.
 The shared values travel under `workflow.values` and the copy gets a new workflow ID.
 Internal successor links, ordered routes and schema references follow the new card IDs.

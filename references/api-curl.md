@@ -30,6 +30,10 @@ curl --fail-with-body -sS "${HEADERS[@]}" "$HYBRIDFLOW/search?kind=workflow&limi
 
 Direct store access supports persisted board operations. If the environment supplies `KIAO_WORKER_HYBRIDFLOW_URL` and `KIAO_WORKER_HYBRIDFLOW_TOKEN`, use that URL as the base and the service token as Bearer. Send `X-Kiao-Actor` with the agent's own identity on service-token writes. Keep credentials out of logs and messages. Runner commands need the worker.
 
+## Board clipboard
+
+`GET /boards/{handle}/clipboard` returns the portable board object. Send it to `POST /boards/clipboard` inside `{"clipboard": …}`. Optional `name` and `folderId` select the destination. [Copying](reuse/copying.md)
+
 ## Requests and errors
 
 Paths below are relative to `$HYBRIDFLOW`. `{handle}` accepts a board slug or id; ids come from

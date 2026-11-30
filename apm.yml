@@ -1,1 +1,1 @@
-{"name": "hybridflow", "version": "1.3.0", "description": "hybridflow skill", "targets": ["codex", "claude"]}
+{"name": "hybridflow", "version": "1.4.0", "description": "hybridflow skill", "targets": ["codex", "claude"]}

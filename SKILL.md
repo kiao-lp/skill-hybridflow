@@ -11,9 +11,10 @@ Use the `kiao-hybridflow` MCP. These starting points keep task bodies, transcrip
 
 | Task | Start here |
 | --- | --- |
-| Find reusable work | `hybridflow_search` with text, kind, board, type, status or tag. Results include board handles and object IDs. Follow `nextOffset`. |
+| Find reusable work | `hybridflow_search` with words from the user’s request. Board and workflow descriptions are searchable and returned with their IDs. Filter by kind, board, type, status or tag. Follow `nextOffset`. |
 | Inspect a graph | `board_get(view="outline")` for links, workflow membership, positions and revisions. Read individual cards and workflows for their configuration. |
 | Design a chain | `board_add_cards` accepts a linked batch with local keys. Use `validateOnly` to check it and `compact` for the resulting IDs. [Authoring and revisions](references/operations.md) |
+| Copy a board | `board_paste(source="handle")` makes an independent copy with all saved values. Use `board_copy` and `board_paste(clipboard=…)` for portable Dashboard JSON. [Copying](references/reuse/copying.md) |
 | Fill a template | `board_instantiate` takes a source handle and a workflow ID, card IDs, a chain root or a new board name. Preview to discover answers and optional sections. [Instantiation](references/reuse/templates.md) |
 | Check expressions | `board_check_card` renders chosen text in the real card context, compiles CEL routes and can select a branch using sample input. [Context groups](references/reuse/workflows.md) |
 | Lay out the canvas | `board_layout` plans or applies a layout. A manual batch can move and resize cards together. [Placement](references/cards.md) |
