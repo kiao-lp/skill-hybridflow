@@ -33,8 +33,8 @@ read-only fields. Preserve supported extension settings under `settings.extra`.
 | Supplied field | Update behavior |
 |---|---|
 | `settings`, `tags`, `criteria`, `onSuccess` | Whole replacement. Read the current value, change what is needed, and preserve its other entries. |
-| `onSuccess.flowNodes` | Whole Gateway branch list when patching `onSuccess`. The link-only operation instead adds one branch. |
-| `routes` | Whole ordered exclusive gateway route list. Send `[]` to clear it. |
+| `onSuccess.flowNodes` | Whole branch list when patching `onSuccess`. The link-only operation adds one branch. |
+| `routes` | Whole route list for an exclusive gateway or system script. Send `[]` to clear it. |
 | `clearSpot: true` | Clear a card position. |
 | `clearComplexity: true` | Clear a task estimate. |
 | `workflow: ""` | Ungroup the card. |

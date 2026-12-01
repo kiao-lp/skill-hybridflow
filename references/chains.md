@@ -24,9 +24,10 @@ Only explicit successor links define execution order. Dragging, grouping and tag
 | Parallel gateway | Several | Several, in `onSuccess.flowNodes` |
 | Exclusive gateway | Several | Several, in `onSuccess.flowNodes` |
 | Limiter | At most one | At most two, in `onSuccess.flowNodes` order |
+| System Script | At most one | Several, in `onSuccess.flowNodes`. [Exit-code routing](execution/system-scripts.md) |
 | Note, Value, Role | None | None |
 
-Targets must be different cards on the same board. Incoming links count Gateway branches and
+Targets must be different cards on the same board. Incoming link counts include branches and
 links stored on archived cards. Unlink an occupied target before assigning another predecessor,
 or insert a gateway to join branches. Batch creation, patches and link operations enforce these
 limits. The runner validates topology before Play, restart and resume; repair invalid legacy
@@ -34,10 +35,9 @@ chains before starting them. Self-links are refused; a run stops when it reaches
 already played. Do not use cycles as a repeat mechanism.
 
 `board_chain_card` changes links only and preserves conversation options. For an ordinary card,
-`flowNode: ""` unlinks it. For a Gateway, a nonempty target adds one branch idempotently and an
-empty target clears all branches. To remove just one branch, patch `onSuccess` with the complete
-remaining `flowNodes` list. Patching `onSuccess` replaces the whole object: preserve its other
-options.
+`flowNode: ""` unlinks it. For a gateway, limiter or system script, a nonempty target adds one
+branch idempotently and an empty target clears all branches. To remove one branch, patch
+`onSuccess` with the complete remaining `flowNodes` list and any other options it carries.
 
 ## On success
 
@@ -48,7 +48,7 @@ options.
 | Key | Rule |
 |---|---|
 | `flowNode` | Single successor for tasks, Start and intermediate events. Empty ends the chain. |
-| `flowNodes` | Linked branches. Exclusive gateways use `routes` for evaluation order. Limiters use the successor order. |
+| `flowNodes` | Linked branches. Exclusive gateways evaluate `routes` in order. System scripts match `routes` by exit code. Limiters use the successor order. |
 | `mode` | AI only: `end` (default) or `continue`. |
 | `compact` | AI only: shorten this card's conversation after success; default false. |
 
@@ -63,9 +63,8 @@ Mode and compaction belong to the source card even when its link is removed. Leg
 "compact"` is read as continue plus compaction; new writes use the two separate fields.
 Only AI cards have conversation options, and their execution settings must be complete.
 
-Schedulers, Bitbucket events, Gateways, Shutdowns and Human tasks carry no AI conversation forward. A `continue`
-link before one ends conversation continuity there. Structured data follows separate rules and
-can cross waits and Gateways even with `end` or compaction.
+Schedulers, Bitbucket events, gateways, system scripts, Shutdown and Human tasks end AI
+conversation continuity. Structured data can cross waits and gateways even with `end` or compaction.
 
 A success link is reached only after completion, including any required export validation.
 It is not a condition on the exported verdict: consumers must interpret business results.
