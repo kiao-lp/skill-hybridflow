@@ -126,6 +126,8 @@ Ready and done execution cards can play when configured. An interrupted AI task 
 
 Inspect `board_get` with `view:"outline"`. Call `board_layout` with `action:"plan"` to get revisioned moves. It places successive steps left to right and separates workflows into horizontal lanes. A workflow-scoped plan places that group's cards below the other positioned cards. Review the branches, labels and room for long notes. Apply the plan or adjust its coordinates and sizes with `action:"apply", moves:[...]`. A conflict rejects every move in the batch. Read the outline and replan from current positions.
 
+For a single directed path, `board_layout` with `mode:"serpentine"` uses the store planner. It reports collisions and free space and retains each card’s dimensions. [Board geometry and HTTP example](geometry.md)
+
 ## Tags
 
 `tags` contains words, never ids or objects. Words are trimmed, inner whitespace is collapsed,

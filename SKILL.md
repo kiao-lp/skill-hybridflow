@@ -17,7 +17,7 @@ Use the `kiao-hybridflow` MCP. These starting points keep task bodies, transcrip
 | Copy a board | `board_paste(source="handle")` makes an independent copy with all saved values. Use `board_copy` and `board_paste(clipboard=…)` for portable Dashboard JSON. [Copying](references/reuse/copying.md) |
 | Fill a template | `board_instantiate` takes a source handle and a workflow ID, card IDs, a chain root or a new board name. Preview to discover answers and optional sections. [Instantiation](references/reuse/templates.md) |
 | Check expressions | `board_check_card` renders chosen text in the real card context, compiles CEL routes and can select a branch using sample input. [Context groups](references/reuse/workflows.md) |
-| Lay out the canvas | `board_layout` plans or applies a layout. A manual batch can move and resize cards together. [Placement](references/cards.md) |
+| Lay out the canvas | `board_layout` plans lanes or a serpentine chain and applies revisioned moves. Measure, compare and apply directly with curl. [Board geometry](references/geometry.md) |
 | Run or diagnose a chain | `run_start`, `run_inspect`, `run_control`. Card execution history identifies the exact agent publication. [Run lifecycle](references/execution/runs.md) |
 
 ## Design decisions

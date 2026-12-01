@@ -102,7 +102,7 @@ Paths are relative to the base above. Rows marked **worker** use local runner st
 | `board_delete` | `DELETE /boards/{handle}` |
 | `board_add_cards` | `POST /boards/{handle}/flow-nodes`. Append `?validate=1` to check without writing. Raw HTTP uses UUIDs for graph references. |
 | `board_instantiate` | MCP selects and renders templates before writing. For filled definitions use `POST /board-instances` with `{board,workflows,flowNodes}`, workflow paste below or `POST /boards/{handle}/flow-nodes/clipboard` with `{flowNodes,workflow?,spot?}`. Source-local IDs are remapped on paste. |
-| `board_layout` | MCP computes automatic placements. Apply with `PATCH /boards/{handle}/layout` and `{"moves":[{"id":"…","ifMatch":2,"spot":{"x":80,"y":64},"size":{"w":280}}]}`. Size is optional. All revisions must match. |
+| `board_layout` | Measure with `POST /boards/{handle}/geometry` and plan a serpentine with `POST /boards/{handle}/layout/plan`. [Executable curl example](geometry.md). Apply with `PATCH /boards/{handle}/layout` and `{"moves":[{"id":"…","ifMatch":2,"spot":{"x":80,"y":64},"size":{"w":280}}]}`. Size is optional. All revisions must match. |
 | `board_check_card` | **Worker** `POST /boards/{handle}/flow-nodes/{id}/check`. Optional `text` string array, sample `input`, `evaluateRoutes` and sample `output`. |
 | `board_submit_human` | Check a typed response using the worker's `check` route, then `PATCH /boards/{handle}/flow-nodes/{id}` with `{"status":"done","output":…}` and the observed revision. |
 | `board_card_executions` | `GET /boards/{handle}/flow-nodes/{id}/executions`. MCP pages summaries newest first. HTTP returns full recorded configurations oldest first. |
