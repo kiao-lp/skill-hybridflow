@@ -24,7 +24,7 @@ Only explicit successor links define execution order. Dragging, grouping and tag
 | Parallel gateway | Several | Several, in `onSuccess.flowNodes` |
 | Exclusive gateway | Several | Several, in `onSuccess.flowNodes` |
 | Limiter | At most one | At most two, in `onSuccess.flowNodes` order |
-| System Script | At most one | Several, in `onSuccess.flowNodes`. [Exit-code routing](execution/system-scripts.md) |
+| System Script | At most one | At most one, in `onSuccess.flowNodes`. [Exit-code routing](execution/system-scripts.md) |
 | Note, Value, Role | None | None |
 
 Targets must be different cards on the same board. Incoming link counts include branches and
@@ -34,10 +34,11 @@ limits. The runner validates topology before Play, restart and resume; repair in
 chains before starting them. Self-links are refused; a run stops when it reaches a card it has
 already played. Do not use cycles as a repeat mechanism.
 
-`board_chain_card` changes links only and preserves conversation options. For an ordinary card,
-`flowNode: ""` unlinks it. For a gateway, limiter or system script, a nonempty target adds one
-branch idempotently and an empty target clears all branches. To remove one branch, patch
+`board_chain_card` changes links and preserves conversation options. A target replaces the
+successor of a single-successor card, including a System Script. For gateways and limiters it
+adds a branch idempotently. `flowNode: ""` clears outgoing links. To remove one branch, patch
 `onSuccess` with the complete remaining `flowNodes` list and any other options it carries.
+In Dashboard, dropping a System Script's connector on its own card unlinks its successor.
 
 ## On success
 
@@ -48,7 +49,7 @@ branch idempotently and an empty target clears all branches. To remove one branc
 | Key | Rule |
 |---|---|
 | `flowNode` | Single successor for tasks, Start and intermediate events. Empty ends the chain. |
-| `flowNodes` | Linked branches. Exclusive gateways evaluate `routes` in order. System scripts match `routes` by exit code. Limiters use the successor order. |
+| `flowNodes` | Linked branches for gateways and limiters, or the optional System Script successor. Exclusive gateways evaluate `routes` in order. System scripts match `routes` by exit code. Limiters use the successor order. |
 | `mode` | AI only: `end` (default) or `continue`. |
 | `compact` | AI only: shorten this card's conversation after success; default false. |
 

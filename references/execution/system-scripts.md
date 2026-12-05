@@ -10,9 +10,9 @@ A `system-script` card runs its `script` source as written with `/bin/sh`, under
 account in its DCMS root. In Docker, the shell runs inside the worker's container. Set
 `timeoutSeconds` to a positive integer. A new card defaults to 300 seconds.
 
-Create the card with `board_add_cards`. Link branches in `onSuccess.flowNodes`. Each `routes`
-entry pairs a unique exit code from 0 to 255, written as a decimal string in `condition`, with a
-linked successor in `flowNode`. This batch sends exit code 7 to a Human card.
+Create the card with `board_add_cards`. Set at most one successor in `onSuccess.flowNodes`.
+Each `routes` entry pairs a unique exit code from 0 to 255, written as a decimal string in
+`condition`, with that successor in `flowNode`. This batch sends exit code 7 to a Human card.
 
 ```json
 {
