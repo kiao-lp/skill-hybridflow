@@ -11,16 +11,17 @@ Read to select, install, configure, publish or delete an agent. Task settings ar
 perform these operations; HTTP equivalents are in [api-curl](../api-curl.md).
 
 An agent provides standing instructions and assembles resources for related tasks. A harness
-executes each turn and offers its model and permission options. An agent can support several
-harnesses and supply execution defaults. A task's `settings.agent` is the agent's stable **id**.
+executes each turn and offers its model and permission options. An agent specifies which
+harnesses can run it. A task's `settings.agent` is the agent's stable **id**.
 agentic-resource-manager discovers its Git working tree, including manual clones.
 
 ## Select an agent
 
 Read `agent_list(compact=true)` before choosing an id. Match the task to the **published description** when
 present. Descriptions guide selection; `instructions` are standing orders sent beside task prompts.
-Published agents can start task conversations. The runner checks harness, model and profile
-availability. Choose the agent while defining the task.
+Published agents can start task conversations. Choose the agent, one of its supported harnesses
+and the model or Pi profile while defining the task. Set reasoning effort on the task. The runner
+checks the selected options against its catalogue.
 
 A missing agent retains its task reference. Change the task's agent or reinstall its repository
 to restore the same identity. Other settings of an existing task remain editable while it is missing.
@@ -32,10 +33,7 @@ to restore the same identity. Other settings of an existing task remain editable
 | `repository` | Git URL for `agent_create`; cloning retains the repository's identity and publications. |
 | `id` | Generated for a new local agent; retained across cloning and reinstallation. |
 | `name` | Required for a new local agent; unique without regard to case. |
-| `harness` | `claude`, `codex`, `muse` or `pi`; required for a new local agent. |
-| `profileId` | Runner execution profile reference, without credentials. Pi uses its configured default when unset. |
-| `model` | Explicit before publication; Pi may resolve its local profile default. |
-| `effort` | Published default effort; the task's explicit effort takes priority. |
+| `harnesses` | Nonempty list drawn from `claude`, `codex`, `muse` and `pi`. A new agent supports all four when omitted. |
 | `description` | Selection guidance; an empty string clears it. |
 | `instructions` | Standing orders for turns. |
 | `published` | Latest Git publication, with commit, tag and APM lock digest. |
@@ -43,17 +41,18 @@ to restore the same identity. Other settings of an existing task remain editable
 
 ## Source and publication
 
-`agent_create` with a Git `repository` URL clones the project and resolves dependencies with APM. Set `importOnly:true` to require an existing agent in that repository. With initialization enabled, a new remote draft can use the supplied name, harness and model.
-With no repository URL, supply a name and harness to initialize a local Git repository.
-Native `.apm/agents/*.agent.md` definitions contain model, effort, description and instructions;
-`agent.json` contains identity, display name, harness and profile. `apm.yml` declares dependencies.
+`agent_create` with a Git `repository` URL clones the project and resolves dependencies with APM.
+Set `importOnly: true` to require an existing agent. Initialization uses the supplied name and
+supported harnesses. With no repository URL, supply a name to initialize a local Git repository.
+Native `.apm/agents/*.agent.md` definitions hold the description and standing instructions.
+`agent.json` holds identity, display name and supported harnesses. `apm.yml` declares dependencies.
 Dashboard's Agentic resources editor edits these working-tree files.
 
 Skills and MCP modules with a Git remote use Git references in `apm.yml`. **Local** in the agent
 editor temporarily uses the working tree. Clear those checkboxes before publishing. **Use local
 draft** in **New conversation** captures the draft and its current resources for a test conversation.
 
-Set model and default effort, then call `agent_publish`. Publication installs dependencies,
+Call `agent_publish` to release the draft. Publication installs dependencies,
 compiles, commits, tags and pushes the release when a remote exists. If the tool returns
 `pushConfirmation`, explain which local dependency sources would be included in the remote Git publication. After the owner
 confirms, repeat the call with the returned token as `confirmation`. `agent_versions` reads the
