@@ -32,6 +32,7 @@ For editing rules, read [operations](operations.md); for control flow, read [cha
 | `commitId`, `commitStatus` | Bitbucket Commit Status identifier and target state. [Chains](chains.md) |
 | `script`, `timeoutSeconds` | Shell source and positive timeout in seconds for a System Script. [System scripts](execution/system-scripts.md) |
 | `spot` | Position on this board's canvas; see [placement](#placement). |
+| `size` | Width and optional fixed height in canvas pixels. Creation, individual patches and layout moves accept the same object. |
 | `tags` | Array of plain words; see [tags](#tags). |
 | `status`, `chat` | Work state and AI conversation; see [status and chat](#status-and-chat). |
 | `archived` | Boolean, false by default. Hides the card and its links. Successor links still count toward topology limits. |
@@ -122,11 +123,9 @@ Ready and done execution cards can play when configured. An interrupted AI task 
 
 ## Placement
 
-`spot:{"x":320,"y":160}` locates a card in nonnegative canvas pixels. `size:{"w":300,"h":160}` sets its dimensions. Omit height or use zero for natural height. Use `clearSpot:true` in an individual card patch to release the position.
+`spot:{"x":320,"y":160}` is the card's top-left corner in nonnegative canvas pixels. In an individual `board_patch_card`, send `patch:{"size":{"w":180}}` and the last `ifMatch` to change the width and restore natural height at the current position. A supplied `size` replaces the whole size. To keep a fixed height on a width edit, include it, for example `{"w":240,"h":90}`. Omitting `size` preserves both dimensions. Use `clearSpot:true` to release the position.
 
-Inspect `board_get` with `view:"outline"`. Call `board_layout` with `action:"plan"` to get revisioned moves. It places successive steps left to right and separates workflows into horizontal lanes. A workflow-scoped plan places that group's cards below the other positioned cards. Review the branches, labels and room for long notes. Apply the plan or adjust its coordinates and sizes with `action:"apply", moves:[...]`. A conflict rejects every move in the batch. Read the outline and replan from current positions.
-
-For a single directed path, `board_layout` with `mode:"serpentine"` uses the store planner. It reports collisions and free space and retains each card’s dimensions. [Board geometry and HTTP example](geometry.md)
+`board_get(view="outline")` gives the saved position, optional size and revision. `board_geometry` gives the effective rectangle even for a card with default dimensions. For choosing a size, previewing several changes and laying out a board, read [Board geometry](geometry.md).
 
 ## Tags
 

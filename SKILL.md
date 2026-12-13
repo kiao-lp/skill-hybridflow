@@ -17,12 +17,14 @@ Use the `kiao-hybridflow` MCP. These starting points keep task bodies, transcrip
 | Copy a board | `board_paste(source="handle")` makes an independent copy with all saved values. Use `board_copy` and `board_paste(clipboard=…)` for portable Dashboard JSON. [Copying](references/reuse/copying.md) |
 | Fill a template | `board_instantiate` takes a source handle and a workflow ID, card IDs, a chain root or a new board name. Preview to discover answers and optional sections. [Instantiation](references/reuse/templates.md) |
 | Check expressions | `board_check_card` renders chosen text in the real card context, compiles CEL routes and can select a branch using sample input. [Context groups](references/reuse/workflows.md) |
-| Lay out the canvas | `board_layout` plans lanes or a serpentine chain and applies revisioned moves. Measure, compare and apply directly with curl. [Board geometry](references/geometry.md) |
+| Size and lay out cards | Fit each rectangle to its visible content. Use `board_geometry` to measure or preview sizes, then `board_layout` to place cards with consistent gaps between their edges. [Board geometry](references/geometry.md) |
 | Run or diagnose a chain | `run_start`, `run_inspect`, `run_control`. Card execution history identifies the exact agent publication. [Run lifecycle](references/execution/runs.md) |
 
 ## Design decisions
 
 Give each AI or Human task a request, a working folder when needed and an observable completion criterion. Use a separate task when responsibility or required evidence changes. For a decision about an artifact, pass its identity and the verdict to the consumer. An output schema validates the result. A continued AI conversation carries discussion into the next task. [Structured data](references/structured-data.md)
+
+On the canvas, keep short tasks and labels compact. Give a note or diagram enough width for its text and labels to remain legible. Prefer natural height when content can wrap. Reduce unused space inside cards before adjusting the gaps around them. Keep related cards close enough to follow their links and leave room for workflow titles.
 
 | Need | Flow node and constraint |
 | --- | --- |
