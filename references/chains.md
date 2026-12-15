@@ -18,7 +18,7 @@ Only explicit successor links define execution order. Dragging, grouping and tag
 
 | Type | Incoming links | Outgoing links |
 |---|---|---|
-| AI, Human, Scheduler, Bitbucket PR Status, Bitbucket Commit Status | At most one | At most one, in `onSuccess.flowNode` |
+| AI, Human, Scheduler, Harness usage, Bitbucket PR Status, Bitbucket Commit Status | At most one | At most one, in `onSuccess.flowNode` |
 | Start | None | At most one, in `onSuccess.flowNode` |
 | Shutdown | At most one | None |
 | Parallel gateway | Several | Several, in `onSuccess.flowNodes` |
@@ -64,8 +64,8 @@ Mode and compaction belong to the source card even when its link is removed. Leg
 "compact"` is read as continue plus compaction; new writes use the two separate fields.
 Only AI cards have conversation options, and their execution settings must be complete.
 
-Schedulers, Bitbucket events, gateways, system scripts, Shutdown and Human tasks end AI
-conversation continuity. Structured data can cross waits and gateways even with `end` or compaction.
+Schedulers, Harness usage, Bitbucket events, gateways, system scripts, Shutdown and Human tasks
+end AI conversation continuity. Structured data can cross waits and gateways even with `end` or compaction.
 
 A success link is reached only after completion, including any required export validation.
 It is not a condition on the exported verdict: consumers must interpret business results.
@@ -108,6 +108,21 @@ A Scheduler waits once, then follows its successor. Choose exactly one mode:
 - Play starts the wait, from the small button beside the clock or through a predecessor. A configured Scheduler offers Play in `ready` and can be replayed from `done`. Its title is edited in the panel and hidden on the canvas.
 - The Scheduler is `running` while waiting and `done` when the wait finishes. Stop cancels the
   wait and leaves its successor unplayed. It has no task settings or conversation.
+
+## Harness usage
+
+Choose an available harness and a limit that account reports. This example waits until the
+account has used at most 20% of its five-hour allowance.
+
+```json
+{"type":"harness-usage","harnessUsage":{"harness":"codex","windowMinutes":300,"operator":"<=","percent":20}}
+```
+
+Send the whole `harnessUsage` object when patching. Use the window duration in minutes
+(10080 for seven days), `>=` or `<=` and a whole percentage used from 0 to 100.
+The runner checks immediately and every 10 minutes while active. It retries missing or expired
+readings. Muse uses its latest reported usage. The first match forwards the input to the
+single `onSuccess.flowNode`. Stop cancels the wait.
 
 ## Bitbucket PR Status
 

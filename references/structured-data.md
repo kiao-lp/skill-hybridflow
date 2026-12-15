@@ -166,8 +166,8 @@ outside the lookup. In CEL, read `role.reviewers` or `role['release-reviewers']`
 
 ## Data across control cards
 
-Data passes independently of conversation `mode` and `compact`. Schedulers and parallel gateways
-with one predecessor pass the value through. An exclusive gateway takes the output of the
+Data passes independently of conversation `mode` and `compact`. Schedulers, Harness
+usage events and parallel gateways with one predecessor pass the value through. An exclusive gateway takes the output of the
 predecessor that activated it. It forwards that value to its successor and exposes it as `input`
 when evaluating CEL routes. Direct Play uses the most recently completed predecessor. A limiter
 forwards the value to the branch selected by its counter. [Chains](chains.md)

@@ -29,6 +29,7 @@ For editing rules, read [operations](operations.md); for control flow, read [cha
 | `settings` | Task execution configuration; see [settings](#settings). |
 | `outputType`, `output` | Task export schema and read-only last result; see [structured data](structured-data.md). |
 | `at`, `duration` | Alternative Scheduler waits; see [Schedulers](chains.md#schedulers). |
+| `harnessUsage` | Whole condition with `harness`, `windowMinutes`, `operator` and `percent` used. [Chains](chains.md) |
 | `pullRequestId`, `pullRequestStatus` | Bitbucket PR Status identifier and target state. [Chains](chains.md) |
 | `commitId`, `commitStatus` | Bitbucket Commit Status identifier and target state. [Chains](chains.md) |
 | `script`, `timeoutSeconds` | Shell source and positive timeout in seconds for a System Script. [System scripts](execution/system-scripts.md) |
@@ -55,6 +56,7 @@ AI and Human flow nodes carry tasks. Each type is displayed as a card on the can
 | `start` | Title, tags, status, position and one optional successor. |
 | `shutdown` | Title, tags, status and position. No task fields or successor. |
 | `scheduler` | Title, tags, status, position, exactly one of `at` and `duration`, single successor. |
+| `harness-usage` | A `harnessUsage` condition and a single successor. |
 | `bitbucket-pr-status` | `pullRequestId`, `pullRequestStatus` and a single successor. |
 | `bitbucket-commit-status` | `commitId`, `commitStatus` and a single successor. |
 | `gateway` | Parallel gateway with `onSuccess.flowNodes` branches. |
