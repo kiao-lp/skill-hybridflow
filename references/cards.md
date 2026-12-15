@@ -22,6 +22,7 @@ For editing rules, read [operations](operations.md); for control flow, read [cha
 | `roleId`, `roleKind`, `people` | `roleKind` is `human` (default) or `agent`. Role reference ID and ordered array of person lines. An empty ID clears the key, and `[]` clears the people. |
 | `description` | Optional short plain-text summary of a Role card. An empty string clears it. |
 | `body` | Task description in Markdown. |
+| `assignee` | Optional name or role displayed on a Human task card. An empty string clears it. |
 | `multiPartTemplate` | Treat an AI or Human description as a TemplateLang collection when instantiating a copy. See [templates](reuse/templates.md). |
 | `criteria` | Task success criteria: `[{"id":"…","text":"…"}]`. Creation mints missing criterion ids. |
 | `complexity` | Optional task estimate: `1`, `2`, `3`, `5`, `8`, `13` or `21`. Informational; never sent in the prompt. |
@@ -48,7 +49,7 @@ AI and Human flow nodes carry tasks. Each type is displayed as a card on the can
 
 | Type | Fields specific to that type |
 |---|---|
-| `human` | `title`, `body`, `criteria`, optional `complexity`, `settings.folder`, optional `outputType`, single successor. Work and submission happen in Dashboard. |
+| `human` | `title`, `body`, `criteria`, optional `complexity`, `assignee`, `settings.folder`, optional `outputType`, single successor. Work and submission happen in Dashboard. |
 | `ai` | Task fields, plus complete AI `settings`, conversation options and optional `outputType`. |
 | `system-script` | `script`, `timeoutSeconds`, optional `onSuccess.flowNodes` branches and exit-code `routes`. |
 | `start` | Title, tags, status, position and one optional successor. |
@@ -69,6 +70,11 @@ conversation options. Notes, Values and Roles cannot be played or linked. Old ca
 an agent setting and otherwise Human; new writes should always state the type.
 
 ## Task instructions
+
+Use `board_add_cards` with `type: "human"` and `assignee: "Review lead"` to name the person or role
+responsible for a Human task. Read the value with `board_get_card`. Change it with
+`board_patch_card` and `patch: {"assignee": "Release lead"}`, or send an empty string to clear it.
+This plain text identifies responsibility on the board and leaves task execution and access governed by their usual settings.
 
 An AI prompt contains `body` (or `title` when no body exists) and all success criteria. The
 title is never added beside a body. A task needs at least one of a title, body or criterion

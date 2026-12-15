@@ -29,7 +29,7 @@ On the canvas, keep short tasks and labels compact. Give a note or diagram enoug
 | Need | Flow node and constraint |
 | --- | --- |
 | Prepare context folders and enter a chain | Start has no predecessor and one optional successor. |
-| Do work | AI uses a published agent. Human receives work in Dashboard and submits its result. Each task takes at most one incoming and one outgoing link. |
+| Do work | AI uses a published agent. Human receives work in Dashboard and submits its result. Set `assignee` to show the name or role responsible for a Human task on its card. Each task takes at most one incoming and one outgoing link. |
 | Run a shell script | A System Script runs on the worker and can follow one successor based on its exit code. [System scripts](references/execution/system-scripts.md) |
 | Wait | Scheduler waits once. Bitbucket PR Status and Commit Status wait for a target state. Each takes a single path. |
 | Run independent branches | A parallel gateway (`gateway`) waits for all incoming completions, then starts every live successor. |
