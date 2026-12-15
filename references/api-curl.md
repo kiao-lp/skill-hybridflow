@@ -134,7 +134,7 @@ Paths are relative to the base above. Rows marked **worker** use local runner st
 | `runner_options` | **Worker** `GET /options`. |
 | `run_start` | **Worker** `POST /chain-runs/play` with `{path,flowNodeId,name?,predecessorId?}`. |
 | `run_inspect` | **Worker** `GET /chain-runs` returns `{runs}`, oldest first. MCP filters and pages summaries or returns one run by ID. |
-| `run_script_logs` | **Worker** `GET /chain-runs/{id}/script-logs` returns `{scripts}` for the run ID. [System scripts](execution/system-scripts.md) |
+| `run_script_logs` | **Worker** `GET /chain-runs/{id}/script-logs` returns `{scripts}` for the run ID. [Scripts](execution/system-scripts.md) |
 | `run_control` | **Worker** `POST /chain-runs/{stop,resume,restart,forget}` with `{runId}`. For resume set `startTurn:true` to start immediately. |
 | `board_changes` | `GET /changes?since=&board=&limit=` |
 | `hybridflow_schema` | `GET /schema` |

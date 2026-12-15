@@ -4,11 +4,18 @@ document:
   role: PRIMARY_SOURCE
 ---
 
-# System scripts
+# Scripts
 
-A `system-script` card runs its `script` source as written with `/bin/sh`, under the worker's
-account in its DCMS root. In Docker, the shell runs inside the worker's container. Set
-`timeoutSeconds` to a positive integer. A new card defaults to 300 seconds.
+Keep `type: "system-script"` for every language. Choose `scriptType` according to the source
+in `script`. The default `system` runs `/bin/sh`, `python` runs `python3` and `nodejs` runs `node`.
+Set `timeoutSeconds` to a positive integer. A new card defaults to 300 seconds.
+
+Set `containerProfile` to a worker execution profile ID or omit it to use the worker host.
+For Python, the profile supplies the Python environment, including installed packages.
+Set `workingFolder` to a DCMS link or context reference for local imports. It defaults to
+the DCMS root. The optional `environment` map contains variable names and value templates.
+Use credential references such as `{{credential.PROJECT.NAME.secret}}` only in those values.
+Patching the map replaces all entries. Send `{}` to clear it.
 
 Create the card with `board_add_cards`. Set at most one successor in `onSuccess.flowNodes`.
 Each `routes` entry pairs a unique exit code from 0 to 255, written as a decimal string in

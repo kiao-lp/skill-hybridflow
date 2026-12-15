@@ -31,14 +31,15 @@ For editing rules, read [operations](operations.md); for control flow, read [cha
 | `at`, `duration` | Alternative Scheduler waits; see [Schedulers](chains.md#schedulers). |
 | `pullRequestId`, `pullRequestStatus` | Bitbucket PR Status identifier and target state. [Chains](chains.md) |
 | `commitId`, `commitStatus` | Bitbucket Commit Status identifier and target state. [Chains](chains.md) |
-| `script`, `timeoutSeconds` | Shell source and positive timeout in seconds for a System Script. [System scripts](execution/system-scripts.md) |
+| `scriptType`, `script`, `timeoutSeconds` | Interpreter (`system`, `python`, `nodejs`), source and positive timeout in seconds. [Scripts](execution/system-scripts.md) |
+| `workingFolder`, `containerProfile`, `environment` | Task folder, execution profile and variable templates. The profile supplies the Python environment. |
 | `spot` | Position on this board's canvas; see [placement](#placement). |
 | `size` | Width and optional fixed height in canvas pixels. Creation, individual patches and layout moves accept the same object. |
 | `tags` | Array of plain words; see [tags](#tags). |
 | `status`, `chat` | Work state and AI conversation; see [status and chat](#status-and-chat). |
 | `archived` | Boolean, false by default. Hides the card and its links. Successor links still count toward topology limits. |
 | `onSuccess` | Successor links and AI conversation options; see [chains](chains.md). |
-| `routes` | `{condition, flowNode}` entries. Exclusive gateways evaluate CEL in order. System scripts match exit codes. [Chains](chains.md) |
+| `routes` | `{condition, flowNode}` entries. Exclusive gateways evaluate CEL in order. Scripts match exit codes. [Chains](chains.md) |
 | `workflow` | This board's workflow group id, or empty for none. |
 | `run` | Read-only id of the run holding the card, or empty. |
 | `revision` | Read-only revision for conditional writes; see [operations](operations.md). |
@@ -51,7 +52,7 @@ AI and Human flow nodes carry tasks. Each type is displayed as a card on the can
 |---|---|
 | `human` | `title`, `body`, `criteria`, optional `complexity`, `assignee`, `settings.folder`, optional `outputType`, single successor. Work and submission happen in Dashboard. |
 | `ai` | Task fields, plus complete AI `settings`, conversation options and optional `outputType`. |
-| `system-script` | `script`, `timeoutSeconds`, optional `onSuccess.flowNodes` branches and exit-code `routes`. |
+| `system-script` | `scriptType`, `script`, `timeoutSeconds`, up to one successor in `onSuccess.flowNodes` and exit-code `routes`. |
 | `start` | Title, tags, status, position and one optional successor. |
 | `shutdown` | Title, tags, status and position. No task fields or successor. |
 | `scheduler` | Title, tags, status, position, exactly one of `at` and `duration`, single successor. |
