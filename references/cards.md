@@ -61,7 +61,7 @@ AI and Human flow nodes carry tasks. Each type is displayed as a card on the can
 | `bitbucket-commit-status` | `commitId`, `commitStatus` and a single successor. |
 | `gateway` | Parallel gateway with `onSuccess.flowNodes` branches. |
 | `exclusive-gateway` | `onSuccess.flowNodes` branches and `routes` in evaluation order. |
-| `limiter` | `maxPasses`, current `remainingPasses` and two successors in `onSuccess.flowNodes` order. Patch `resetPasses: true` to refill it. |
+| `limiter` | `maxPasses`, current `remainingPasses` and one required and one optional successor in `onSuccess.flowNodes` order. Patch `resetPasses: true` to refill it. |
 | `note` | `note` and position. The editor has no title, tags or status controls. |
 | `value` | `title`, `value`, optional `valueType` and position. |
 | `role` | `title`, `roleId`, `roleKind`, `description`, `people` and position. The role ID is unique among live roles on the board. |

@@ -41,7 +41,7 @@ On the canvas, keep short tasks and labels compact. Give a note or diagram enoug
 | Wait | Scheduler waits once. Harness usage waits for a percentage of an account limit. Bitbucket PR Status and Commit Status wait for a target state. Each takes a single path. |
 | Run independent branches | A parallel gateway (`gateway`) waits for all incoming completions, then starts every live successor. |
 | Choose or merge alternatives | `exclusive-gateway` takes the first true CEL route. With one successor and no routes, each incoming arrival continues independently. |
-| Limit passes or end the machine's work | A limiter uses its first branch until its counter reaches zero, then its second. Shutdown is terminal. |
+| Limit passes or end the machine's work | A limiter uses its first branch while passes remain. At zero it follows its optional second successor or ends the branch. Shutdown is terminal. |
 | Document the board | Note, Value and Role are display nodes. A schema Value supplies a contract. A Role supplies `{{role.ID}}`. |
 
 Links stay on one board and may cross workflow boundaries. Keep a consumer's inputs available across Human steps, waits and joins. The runner stops on a repeated node within a run. [Connections and operator rules](references/chains.md)

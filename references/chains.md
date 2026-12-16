@@ -208,12 +208,12 @@ the complete array in evaluation order. Unlinking a successor removes every rout
 ### Limiter
 
 ```json
-{"type":"limiter","title":"Use first branch twice","maxPasses":2,"onSuccess":{"flowNodes":["<first-id>","<second-id>"]}}
+{"type":"limiter","title":"Allow two passes","maxPasses":2,"onSuccess":{"flowNodes":["<first-id>"]}}
 ```
 
-A limiter needs two live successors. It uses the first branch while `remainingPasses` is
-positive, spending one pass each time. At zero it uses the second branch. It passes any
-incoming JSON to the chosen successor.
+A limiter needs a live first successor. It follows that link while `remainingPasses` is positive,
+spending one pass each time. At zero it follows the optional second link or completes the branch
+at the limiter if the link is unset. A chosen successor receives any incoming JSON.
 
 Change `maxPasses` or patch `resetPasses: true` to refill the counter. In Dashboard, set the
 maximum and branches in the card panel and click **Reset counter** to refill it.
