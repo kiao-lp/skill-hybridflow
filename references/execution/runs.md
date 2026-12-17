@@ -19,4 +19,6 @@ For a Human response supplied by the operator, call `board_submit_human` with th
 
 After a timeout on start or restart, inspect the runner before sending another start. A stopped or failed branch can leave a parallel join waiting. Use `board_card_executions` for the agent commit, model and turn, and `board_card_usage` for costs. Execution summaries are paged. Request `detail:true` for the full pinned configuration on that page.
 
+When an AI task needs information, it can end a turn with a single `form` block following the agent briefing. Omit status and exports in that reply. The run waits for the user in the task conversation. Answering or dismissing the form starts the next turn there.
+
 An AI task reports its outcome in its final reply with one fenced `task-status` block containing `done`, `blocked` or `error`. Omission defaults to `done`. Only successful tasks commit configured outputs and workflow updates and advance the chain. [Output contract](../structured-data.md)
