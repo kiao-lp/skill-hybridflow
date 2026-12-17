@@ -12,7 +12,7 @@ HTTP connection setup and request envelopes are in [api-curl](api-curl.md).
 ## Identity and discovery
 
 Use `hybridflow_search` to match a board, workflow or card. For a list of board names use `board_list`. Search matches board and workflow descriptions and returns them with the board slug in `board`. Write a short description of the purpose using `description` on create or patch. Board listings return `slug` and `id`;
-both are accepted. A rename changes the name and leaves the slug stable. If the requested board
+both are accepted. The name and public ID (slug) can change independently. If the requested board
 is missing, report the available boards rather than silently choosing or creating a similar one.
 Board names must be free when creating or renaming.
 
@@ -20,9 +20,17 @@ Use `board_get(view="outline")` for topology and revision checks. A full snapsho
 `board_get_card` is a smaller refresh when the card id is already known. Card ids are
 stable UUIDs. Use local batch keys for internal links. Supply UUIDs directly when an integration already holds them.
 
-The Dashboard route `/boards/<slug>` identifies the board. Its attachments live under the store
-link `/boards/<slug>/`; this folder contains assets, not the board definition. A rename leaves
-these links valid. Archiving changes a flag and writes no board file.
+## Open and share a Hybridflow link
+
+- **Board** — `[Release](/hybridflow/boards/release)` opens Board. Read it with
+  `board_get(handle="/hybridflow/boards/release", view="outline")`.
+- **Flow node** — `[Review](/hybridflow/boards/release/flow-nodes/2a4ea33a-7f31-4049-b68f-48b7f21c205e)`
+  opens Board and Flow node. Use the complete destination as `id` in `board_get_card`,
+  `board_patch_card`, `board_check_card` or `run_start`. A bare node ID still needs a board handle.
+
+Reuse the returned `link` verbatim. It uses the current slug and omits the web origin and
+Dashboard mount point. After a public ID change, look up the board again. A DCMS link such
+as `/boards/release/` identifies an attachment folder. Use Hybridflow tools to read the board.
 
 ## Write only the intended change
 

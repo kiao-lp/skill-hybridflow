@@ -1,6 +1,6 @@
 ---
 name: hybridflow
-description: Find, design, instantiate, lay out and run hybridflow boards, workflows and task chains. Use for flow nodes, system scripts, CEL routing, nested contexts, task templates, structured handoffs, agents and runners.
+description: Find, design, instantiate, lay out and run hybridflow boards, workflows and task chains. Use for Hybridflow links, flow nodes, system scripts, CEL routing, nested contexts, task templates, structured handoffs, agents and runners.
 ---
 
 # Hybridflow
@@ -19,6 +19,13 @@ Use the `kiao-hybridflow` MCP. These starting points keep task bodies, transcrip
 | Check expressions | `board_check_card` renders chosen text in the real card context, compiles CEL routes and can select a branch using sample input. [Context groups](references/reuse/workflows.md) |
 | Size and lay out cards | Fit each rectangle to its visible content. Use `board_geometry` to measure or preview sizes, then `board_layout` to place cards with consistent gaps between their edges. [Board geometry](references/geometry.md) |
 | Run or diagnose a chain | `run_start`, `run_inspect`, `run_control`. Card execution history identifies the exact agent publication. [Run lifecycle](references/execution/runs.md) |
+
+## Hybridflow links
+
+Use the **link** returned by `hybridflow_search`, `board_list` or `board_get` as the Markdown
+destination when referring to a board or flow node. Use the board name or card title as the label.
+A board link goes directly in `handle`. Pass a node link as `id` to `board_get_card` or other
+single-card tools and omit `handle`. [Examples and identity](references/operations.md)
 
 ## Design decisions
 
