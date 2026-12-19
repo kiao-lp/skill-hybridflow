@@ -24,7 +24,7 @@ Only explicit successor links define execution order. Dragging, grouping and tag
 | Parallel gateway | Several | Several, in `onSuccess.flowNodes` |
 | Exclusive gateway | Several | Several, in `onSuccess.flowNodes` |
 | Limiter | At most one | At most two, in `onSuccess.flowNodes` order |
-| System Script | At most one | At most one, in `onSuccess.flowNodes`. [Exit-code routing](execution/system-scripts.md) |
+| Script | At most one | At most one, in `onSuccess.flowNodes`. [Exit-code routing](execution/system-scripts.md) |
 | Note, Value, Role | None | None |
 
 Targets must be different cards on the same board. Incoming link counts include branches and
@@ -35,10 +35,10 @@ chains before starting them. Self-links are refused; a run stops when it reaches
 already played. Do not use cycles as a repeat mechanism.
 
 `board_chain_card` changes links and preserves conversation options. A target replaces the
-successor of a single-successor card, including a System Script. For gateways and limiters it
+successor of a single-successor card, including a Script. For gateways and limiters it
 adds a branch idempotently. `flowNode: ""` clears outgoing links. To remove one branch, patch
 `onSuccess` with the complete remaining `flowNodes` list and any other options it carries.
-In Dashboard, dropping a System Script's connector on its own card unlinks its successor.
+In Dashboard, dropping a Script's connector on its own card unlinks its successor.
 
 ## On success
 
@@ -49,7 +49,7 @@ In Dashboard, dropping a System Script's connector on its own card unlinks its s
 | Key | Rule |
 |---|---|
 | `flowNode` | Single successor for tasks, Start and intermediate events. Empty ends the chain. |
-| `flowNodes` | Linked branches for gateways and limiters, or the optional System Script successor. Exclusive gateways evaluate `routes` in order. System scripts match `routes` by exit code. Limiters use the successor order. |
+| `flowNodes` | Linked branches for gateways and limiters, or the optional Script successor. Exclusive gateways evaluate `routes` in order. Scripts match `routes` by exit code. Limiters use the successor order. |
 | `mode` | AI only: `end` (default) or `continue`. |
 | `compact` | AI only: shorten this card's conversation after success; default false. |
 
@@ -64,7 +64,7 @@ Mode and compaction belong to the source card even when its link is removed. Leg
 "compact"` is read as continue plus compaction; new writes use the two separate fields.
 Only AI cards have conversation options, and their execution settings must be complete.
 
-Schedulers, Harness usage, Bitbucket events, gateways, system scripts, Shutdown and Human tasks
+Schedulers, Harness usage, Bitbucket events, gateways, scripts, Shutdown and Human tasks
 end AI conversation continuity. Structured data can cross waits and gateways even with `end` or compaction.
 
 A success link is reached only after completion, including any required export validation.

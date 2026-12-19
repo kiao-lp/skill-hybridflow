@@ -33,7 +33,7 @@ to restore the same identity. Other settings of an existing task remain editable
 | `repository` | Git URL for `agent_create`; cloning retains the repository's identity and publications. |
 | `id` | Generated for a new local agent; retained across cloning and reinstallation. |
 | `name` | Required for a new local agent; unique without regard to case. |
-| `harnesses` | Nonempty list drawn from `claude`, `codex`, `muse` and `pi`. A new agent supports all four when omitted. |
+| `harnesses` | Nonempty list drawn from `claude`, `codex`, `muse`, `pi` and `vibe`. A new agent supports all five by default. |
 | `description` | Selection guidance; an empty string clears it. |
 | `instructions` | Standing orders for turns. |
 | `published` | Latest Git publication, with commit, tag and APM lock digest. |
